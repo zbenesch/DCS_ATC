@@ -9,3 +9,6 @@
 # that was approved, so anything passed as a flag -- an API key, for instance --
 # ends up stored here verbatim. Keep it out of the repo.
 .claude/settings.local.json
+
+# Third-party chart images and PDFs: kept locally only, not redistributed
+Charts/

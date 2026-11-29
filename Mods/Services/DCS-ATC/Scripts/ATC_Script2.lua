@@ -49,23 +49,23 @@ local function formatControllerFreq(rwy, controllerName)
     return controllerName
 end
 
-local function addFrequencyInfoCommands(gid, menuPath, rwy)
-    if not gid or not menuPath or not rwy then return end
+local function addControllerSubmenus(gid, fieldMenu, rwy)
+    local subs = {}
+    if not gid or not fieldMenu or not rwy then return subs end
     local order = { "Tower", "Approach", "Ground", "Departure" }
     for _, controllerName in ipairs(order) do
         local key = string.lower(controllerName)
         local enabled = rwy.controllers and rwy.controllers[key]
         local freq = rwy.frequencies and rwy.frequencies[key]
         if enabled and freq and freq.mhz then
-            missionCommands.addCommandForGroup(
+            subs[key] = missionCommands.addSubMenuForGroup(
                 gid,
-                string.format("[Freq] %s %.3f MHz", controllerName, freq.mhz),
-                menuPath,
-                function() end,
-                nil
+                string.format("%s %.3f MHz", controllerName, freq.mhz),
+                fieldMenu
             )
         end
     end
+    return subs
 end
 
 function ATC.onToggleVoiceDebug(arg)
@@ -205,10 +205,26 @@ function ATC.buildFieldMenu(unitName, fieldEntry)
     ATC.clearFieldMenu(unitName, abName)
     local fieldMenu = missionCommands.addSubMenuForGroup(gid, label, rec.menuRoot)
     rec.fieldMenus[abName] = fieldMenu
-    addFrequencyInfoCommands(gid, fieldMenu, rwy)
+    -- One submenu per enabled controller frequency; actions are nested under them.
+    local subs = addControllerSubmenus(gid, fieldMenu, rwy)
     missionCommands.addCommandForGroup(gid, "Debug Voice Check",
         fieldMenu, function(a) ATC.onVoiceDebugCheck(a) end, { unitName = unitName, airbaseName = abName })
     local arg = { unitName = unitName, airbaseName = abName }
+    -- Adds the command under each controller submenu listed in keys that exists.
+    -- With no submenus at all (no frequencies configured) it falls back to the field menu.
+    local function addUnder(keys, cmdLabel, fn)
+        local placed = false
+        for _, key in ipairs(keys) do
+            if subs[key] then
+                missionCommands.addCommandForGroup(gid, cmdLabel, subs[key], fn, arg)
+                placed = true
+            end
+        end
+        if not placed then
+            missionCommands.addCommandForGroup(gid, cmdLabel, fieldMenu, fn, arg)
+        end
+    end
+    local ALL_CTL = { "tower", "approach", "ground", "departure" }
     local unit   = Unit.getByName(unitName)
     local inAir  = unit and unit:inAir() or false
     local spdKt  = unit and ATC.getSpeedKt(unit) or nil
@@ -217,60 +233,33 @@ function ATC.buildFieldMenu(unitName, fieldEntry)
     local arrivalEngaged = isArrivalEngaged(rec, abName, ph)
     local postLandingReady = rec.postLandingReady and rec.postLandingReady[abName]
     if postLandingReady and not inAir and spdKt and spdKt <= 50 then
-        missionCommands.addCommandForGroup(gid, formatControllerFreq(rwy, "Tower"),
-            fieldMenu, function(a) ATC.onTowerContact(a) end, arg)
-        missionCommands.addCommandForGroup(gid, formatControllerFreq(rwy, "Ground"),
-            fieldMenu, function(a) ATC.onVacatingRunway(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Declare Emergency",
-            fieldMenu, function(a) ATC.onEmergency(a) end, arg)
+        addUnder({ "tower" }, "Contact Tower", function(a) ATC.onTowerContact(a) end)
+        addUnder({ "ground" }, "Vacating Runway", function(a) ATC.onVacatingRunway(a) end)
     elseif onRwy then
-        missionCommands.addCommandForGroup(gid, "Vacating Runway",
-            fieldMenu, function(a) ATC.onVacatingRunway(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Acknowledge / Wilco",
-            fieldMenu, function(a) ATC.onWilco(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Declare Emergency",
-            fieldMenu, function(a) ATC.onEmergency(a) end, arg)
+        addUnder({ "ground" }, "Vacating Runway", function(a) ATC.onVacatingRunway(a) end)
     elseif arrivalEngaged then
         -- Offered on engagement, not gated on towerHandoffReady. Gating on it
         -- meant an arrival that never captured a CRP saw neither item and had
         -- no way to request landing. Matches buildFullMenu.
         local towerCheckedIn = rec.towerCheckedIn and rec.towerCheckedIn[abName]
         if not towerCheckedIn then
-            missionCommands.addCommandForGroup(gid, "Contact Tower",
-                fieldMenu, function(a) ATC.onHandoffToTower(a) end, arg)
+            addUnder({ "approach" }, "Contact Tower", function(a) ATC.onHandoffToTower(a) end)
         else
-            missionCommands.addCommandForGroup(gid, "Request Landing",
-                fieldMenu, function(a) ATC.onRequestLanding(a) end, arg)
+            addUnder({ "approach" }, "Request Landing", function(a) ATC.onRequestLanding(a) end)
         end
-        missionCommands.addCommandForGroup(gid, "Report Position",
-            fieldMenu, function(a) ATC.onPositionReport(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Acknowledge / Wilco",
-            fieldMenu, function(a) ATC.onWilco(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Request Go-Around",
-            fieldMenu, function(a) ATC.onGoAround(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Declare Emergency",
-            fieldMenu, function(a) ATC.onEmergency(a) end, arg)
+        addUnder({ "approach" }, "Report Position", function(a) ATC.onPositionReport(a) end)
+        addUnder({ "tower" }, "Request Go-Around", function(a) ATC.onGoAround(a) end)
     elseif not inAir then
-        missionCommands.addCommandForGroup(gid, "Request Taxi Clearance",
-            fieldMenu, function(a) ATC.onTaxiRequest(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Request Takeoff Clearance",
-            fieldMenu, function(a) ATC.onTakeoffRequest(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Ready for Departure",
-            fieldMenu, function(a) ATC.onReadyDeparture(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Declare Emergency",
-            fieldMenu, function(a) ATC.onEmergency(a) end, arg)
+        addUnder({ "ground" }, "Request Taxi Clearance", function(a) ATC.onTaxiRequest(a) end)
+        addUnder({ "departure" }, "Request Takeoff Clearance", function(a) ATC.onTakeoffRequest(a) end)
+        addUnder({ "departure" }, "Ready for Departure", function(a) ATC.onReadyDeparture(a) end)
     else
-        missionCommands.addCommandForGroup(gid, "Request Landing / Inbound",
-            fieldMenu, function(a) ATC.onInboundRequest(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Report Position",
-            fieldMenu, function(a) ATC.onPositionReport(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Acknowledge / Wilco",
-            fieldMenu, function(a) ATC.onWilco(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Request Go-Around",
-            fieldMenu, function(a) ATC.onGoAround(a) end, arg)
-        missionCommands.addCommandForGroup(gid, "Declare Emergency",
-            fieldMenu, function(a) ATC.onEmergency(a) end, arg)
+        addUnder({ "approach" }, "Request Landing / Inbound", function(a) ATC.onInboundRequest(a) end)
+        addUnder({ "approach" }, "Report Position", function(a) ATC.onPositionReport(a) end)
+        addUnder({ "tower" }, "Request Go-Around", function(a) ATC.onGoAround(a) end)
     end
+    addUnder(ALL_CTL, "Acknowledge / Wilco", function(a) ATC.onWilco(a) end)
+    addUnder({ "tower", "approach" }, "Declare Emergency", function(a) ATC.onEmergency(a) end)
 end
 function ATC.buildFullMenu(unitName)
     -- Rebuilt on every phase change and once a second from refreshArrivalMenus,
