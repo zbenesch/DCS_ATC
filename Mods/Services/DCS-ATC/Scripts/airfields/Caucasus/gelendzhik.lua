@@ -1,9 +1,9 @@
 ATC.runways["Gelendzhik"] = { hdg=40, reciprocal=220, elevation=82, ILSfreq=0, patternAlt=1582,
     frequencies = {
-        ground   = { mhz=121.800, hz=121800000 },
-        tower    = { mhz=118.800, hz=118800000 },
-        approach = { mhz=123.500, hz=123500000 },
-        departure= { mhz=124.300, hz=124300000 }
+        ground   = { mhz=119.600, hz=119600000 },
+        tower    = { mhz=119.650, hz=119650000 },
+        approach = { mhz=119.700, hz=119700000 },
+        departure= { mhz=119.750, hz=119750000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     crps = {

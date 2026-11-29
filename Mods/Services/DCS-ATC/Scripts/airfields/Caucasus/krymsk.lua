@@ -1,9 +1,9 @@
 ATC.runways["Krymsk"] = { hdg=40, reciprocal=220, elevation=65, ILSfreq=0, patternAlt=1565,
     frequencies = {
-        ground   = { mhz=121.700, hz=121700000 },
-        tower    = { mhz=119.300, hz=119300000 },
-        approach = { mhz=123.400, hz=123400000 },
-        departure= { mhz=124.300, hz=124300000 }
+        ground   = { mhz=120.600, hz=120600000 },
+        tower    = { mhz=120.650, hz=120650000 },
+        approach = { mhz=120.700, hz=120700000 },
+        departure= { mhz=120.750, hz=120750000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

@@ -5,10 +5,10 @@ elevation=43,
 ILSfreq=108.90,
 patternAlt=1543,
 frequencies = {
-        ground   = { mhz=121.800, hz=121800000 },
-        tower    = { mhz=120.000, hz=120000000 },
-        approach = { mhz=123.500, hz=123500000 },
-        departure= { mhz=124.000, hz=124000000 }
+        ground   = { mhz=122.000, hz=122000000 },
+        tower    = { mhz=122.050, hz=122050000 },
+        approach = { mhz=122.100, hz=122100000 },
+        departure= { mhz=122.150, hz=122150000 }
     },
 controllers = { ground=true, tower=true, approach=true, departure=true },
 

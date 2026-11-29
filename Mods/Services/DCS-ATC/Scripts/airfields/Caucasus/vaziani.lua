@@ -1,9 +1,9 @@
 ATC.runways["Vaziani"] = { hdg=130, reciprocal=310, elevation=1523, ILSfreq=117.60, patternAlt=3023,
     frequencies = {
-        ground   = { mhz=121.700, hz=121700000 },
-        tower    = { mhz=120.500, hz=120500000 },
-        approach = { mhz=123.400, hz=123400000 },
-        departure= { mhz=124.000, hz=124000000 }
+        ground   = { mhz=123.000, hz=123000000 },
+        tower    = { mhz=123.050, hz=123050000 },
+        approach = { mhz=123.100, hz=123100000 },
+        departure= { mhz=123.150, hz=123150000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

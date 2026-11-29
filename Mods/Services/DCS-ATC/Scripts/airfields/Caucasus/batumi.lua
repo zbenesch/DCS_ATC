@@ -1,9 +1,9 @@
 ATC.runways["Batumi"] = { hdg=130, reciprocal=310, elevation=98, ILSfreq=111.10, patternAlt=1598, patternDir="R",
     frequencies = {
-        ground   = { mhz=121.900, hz=121900000 },
-        tower    = { mhz=120.100, hz=120100000 },
-        approach = { mhz=123.900, hz=123900000 },
-        departure= { mhz=124.100, hz=124100000 }
+        ground   = { mhz=119.200, hz=119200000 },
+        tower    = { mhz=119.250, hz=119250000 },
+        approach = { mhz=119.300, hz=119300000 },
+        departure= { mhz=119.350, hz=119350000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

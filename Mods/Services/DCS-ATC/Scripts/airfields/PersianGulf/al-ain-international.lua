@@ -1,7 +1,7 @@
 ATC.runways["Al Ain International"] = { hdg=10, reciprocal=190, elevation=866, ILSfreq=110.1, patternAlt=2366,
     frequencies = {
-        ground   = { mhz=121.900, hz=121900000 },
-        tower    = { mhz=118.350, hz=118350000 },
+        ground   = { mhz=123.350, hz=123350000 },
+        tower    = { mhz=123.400, hz=123400000 },
         approach = { mhz=0, hz=0 },
         departure= { mhz=0, hz=0 }
     },
@@ -20,9 +20,9 @@ ATC.runways["Al Ain International"].runways = {
     }
 }
 ATC.runways["Al Ain International"].frequencies = {
-    ground   = { mhz = 129.150, hz = 129150000 },
-    tower    = { mhz = 119.850, hz = 119850000 },
-    approach = { mhz = 132.670, hz = 132670000 },
+    ground   = { mhz = 123.450, hz = 123450000 },
+    tower    = { mhz = 123.500, hz = 123500000 },
+    approach = { mhz = 123.550, hz = 123550000 },
     departure= { mhz = 0, hz = 0 }
 }
 ATC.runways["Al Ain International"].controllers = { ground = true, tower = true, approach = true, departure = true }

@@ -1,9 +1,9 @@
 ATC.runways["Sukhumi"]  = { hdg=120, reciprocal=300, elevation=43, ILSfreq=0, patternAlt=1543,
     frequencies = {
-        ground   = { mhz=121.500, hz=121500000 },
-        tower    = { mhz=120.300, hz=120300000 },
-        approach = { mhz=123.200, hz=123200000 },
-        departure= { mhz=124.300, hz=124300000 }
+        ground   = { mhz=122.400, hz=122400000 },
+        tower    = { mhz=122.450, hz=122450000 },
+        approach = { mhz=122.500, hz=122500000 },
+        departure= { mhz=122.550, hz=122550000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

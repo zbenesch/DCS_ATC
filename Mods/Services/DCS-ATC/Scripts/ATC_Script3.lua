@@ -1057,9 +1057,6 @@ function ATC.issueVectorInstruction(unitName, rec, unit, abPos, gate, targetHdg,
         rec.lastVector[abName] = now
         return
     end
-    local uPos   = unit:getPoint()
-    local navPos = targetPos or abPos
-    local distNM = navPos and ATC.mToNM(ATC.distVec3H(uPos, navPos)) or nil
     local magHdg = ATC.roundHdg(ATC.toMag(targetHdg))
     local hdgPart
     if hdgDiff <= 45 then
@@ -1068,11 +1065,6 @@ function ATC.issueVectorInstruction(unitName, rec, unit, abPos, gate, targetHdg,
         hdgPart = "turn RIGHT heading " .. ATC.fmtHdg(magHdg)
     else
         hdgPart = "turn LEFT heading " .. ATC.fmtHdg(magHdg)
-    end
-    if distNM then
-        local distRounded = math.floor(distNM + 0.4)
-        if distRounded < 1 then distRounded = 1 end
-        hdgPart = hdgPart .. string.format(" for %d miles", distRounded)
     end
     local altPart
     if not gate.noAltitude and gate.altFt then

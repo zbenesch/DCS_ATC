@@ -98,13 +98,15 @@ catch {
 $SilenceTrim  = "silenceremove=start_periods=1:start_threshold=-55dB:start_duration=0.005"
 $AtempoFilter = if ($Atempo -ne 1.0) { ",atempo=$Atempo" } else { "" }
 # Radio filter chain:
-#   acompressor  - heavy AGC/squelch compression (the biggest "radio" cue missing before)
-#                  threshold=-25dB, ratio=4:1, 5ms attack / 80ms release, 5dB makeup gain
+#   afade         - 10ms fade-in + 50ms fade-out to smooth clip boundaries (reduces clipping artifact)
+#   acompressor   - softer AGC/squelch compression for smoother transitions
+#                   threshold=-25dB, ratio=2.5:1 (gentler), 20ms attack (less abrupt), 150ms release (smoother decay)
 #   Double highpass/lowpass at 12dB/oct -> 24dB/oct roll-off for sharper band edges
-#   equalizer    - +4dB presence boost at 1.2 kHz (speech intelligibility sweet spot on radio)
-#   volume       - final normalisation
+#   equalizer     - +4dB presence boost at 1.2 kHz (speech intelligibility sweet spot on radio)
+#   volume        - final normalisation
 $RadioFilter  = "$SilenceTrim$AtempoFilter," +
-    "acompressor=threshold=-25dB:ratio=4:attack=5:release=80:knee=2:makeup=5," +
+    "afade=t=in:st=0:d=0.01,afade=t=out:st=0:d=0.05," +
+    "acompressor=threshold=-25dB:ratio=2.5:attack=20:release=150:knee=2:makeup=4," +
     "highpass=f=300:poles=2,highpass=f=300:poles=2," +
     "lowpass=f=3000:poles=2,lowpass=f=3000:poles=2," +
     "equalizer=f=1200:t=o:w=2:g=4," +

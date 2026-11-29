@@ -1,9 +1,9 @@
 ATC.runways["Sochi-Adler"] = { hdg=60, reciprocal=240, elevation=98, ILSfreq=111.10, patternAlt=1598, patternDir="R",
     frequencies = {
-        ground   = { mhz=121.900, hz=121900000 },
-        tower    = { mhz=120.100, hz=120100000 },
-        approach = { mhz=123.900, hz=123900000 },
-        departure= { mhz=124.100, hz=124100000 }
+        ground   = { mhz=122.200, hz=122200000 },
+        tower    = { mhz=122.250, hz=122250000 },
+        approach = { mhz=122.300, hz=122300000 },
+        departure= { mhz=122.350, hz=122350000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

@@ -1,9 +1,9 @@
 ATC.runways["Mozdok"] = { hdg=80, reciprocal=260, elevation=507, ILSfreq=0, patternAlt=2007,
     frequencies = {
-        ground   = { mhz=121.500, hz=121500000 },
-        tower    = { mhz=119.700, hz=119700000 },
-        approach = { mhz=123.200, hz=123200000 },
-        departure= { mhz=124.200, hz=124200000 }
+        ground   = { mhz=121.400, hz=121400000 },
+        tower    = { mhz=121.450, hz=121450000 },
+        approach = { mhz=121.550, hz=121550000 },
+        departure= { mhz=121.600, hz=121600000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

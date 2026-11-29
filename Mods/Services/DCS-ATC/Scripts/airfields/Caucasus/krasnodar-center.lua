@@ -1,9 +1,9 @@
 ATC.runways["Krasnodar-Center"] = { hdg=80, reciprocal=260, elevation=98, ILSfreq=0, patternAlt=1598,
     frequencies = {
-        ground   = { mhz=121.500, hz=121500000 },
-        tower    = { mhz=119.100, hz=119100000 },
-        approach = { mhz=123.200, hz=123200000 },
-        departure= { mhz=124.100, hz=124100000 }
+        ground   = { mhz=120.200, hz=120200000 },
+        tower    = { mhz=120.250, hz=120250000 },
+        approach = { mhz=120.300, hz=120300000 },
+        departure= { mhz=120.350, hz=120350000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     
