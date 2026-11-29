@@ -1,7 +1,7 @@
 ATC.runways["Al Bateen Executive"] = { hdg=130, reciprocal=310, elevation=16, ILSfreq=0, patternAlt=1516,
     frequencies = {
-        ground   = { mhz=121.900, hz=121900000 },
-        tower    = { mhz=118.300, hz=118300000 },
+        ground   = { mhz=123.600, hz=123600000 },
+        tower    = { mhz=123.650, hz=123650000 },
         approach = { mhz=0, hz=0 },
         departure= { mhz=0, hz=0 }
     },
@@ -20,9 +20,9 @@ ATC.runways["Al Bateen Executive"].runways = {
     }
 }
 ATC.runways["Al Bateen Executive"].frequencies = {
-    ground   = { mhz = 120.370, hz = 120370000 },
-    tower    = { mhz = 119.900, hz = 119900000 },
-    approach = { mhz = 124.400, hz = 124400000 },
+    ground   = { mhz = 123.700, hz = 123700000 },
+    tower    = { mhz = 123.750, hz = 123750000 },
+    approach = { mhz = 123.800, hz = 123800000 },
     departure= { mhz = 0, hz = 0 }
 }
 ATC.runways["Al Bateen Executive"].controllers = { ground = true, tower = true, approach = true, departure = true }

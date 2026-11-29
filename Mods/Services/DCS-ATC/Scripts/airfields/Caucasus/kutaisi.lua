@@ -1,9 +1,9 @@
 ATC.runways["Kutaisi"] = { hdg=80, reciprocal=260, elevation=147, ILSfreq=109.75, patternAlt=1647,
     frequencies = {
-        ground   = { mhz=121.800, hz=121800000 },
-        tower    = { mhz=119.400, hz=119400000 },
-        approach = { mhz=123.500, hz=123500000 },
-        departure= { mhz=124.400, hz=124400000 }
+        ground   = { mhz=120.800, hz=120800000 },
+        tower    = { mhz=120.850, hz=120850000 },
+        approach = { mhz=120.900, hz=120900000 },
+        departure= { mhz=120.950, hz=120950000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     crps = {

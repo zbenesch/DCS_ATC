@@ -2,10 +2,10 @@ ATC.runways["Beslan"] = {
     hdg = 90, reciprocal = 270, elevation = 1671,
     patternAlt = 3171,  -- elevation 1671 + 1500
     frequencies = {
-        ground   = { mhz = 121.700, hz = 121700000 },
-        tower    = { mhz = 118.700, hz = 118700000 },
-        approach = { mhz = 123.400, hz = 123400000 },
-        departure= { mhz = 124.200, hz = 124200000 }
+        ground   = { mhz = 119.400, hz = 119400000 },
+        tower    = { mhz = 119.450, hz = 119450000 },
+        approach = { mhz = 119.500, hz = 119500000 },
+        departure= { mhz = 119.550, hz = 119550000 }
     },
     controllers = { ground = true, tower = true, approach = true, departure = true },
     crps = {

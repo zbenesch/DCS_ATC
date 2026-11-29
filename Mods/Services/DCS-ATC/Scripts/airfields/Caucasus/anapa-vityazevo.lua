@@ -2,10 +2,10 @@ ATC.runways["Anapa-Vityazevo"] = {
     hdg = 40, reciprocal = 220, elevation = 49,
     patternAlt = 1549,  -- elevation 49 + 1500
     frequencies = {
-        ground   = { mhz = 121.500, hz = 121500000 },
-        tower    = { mhz = 118.500, hz = 118500000 },
-        approach = { mhz = 123.200, hz = 123200000 },
-        departure= { mhz = 124.000, hz = 124000000 }
+        ground   = { mhz = 119.000, hz = 119000000 },
+        tower    = { mhz = 119.050, hz = 119050000 },
+        approach = { mhz = 119.100, hz = 119100000 },
+        departure= { mhz = 119.150, hz = 119150000 }
     },
     controllers = { ground = true, tower = true, approach = true, departure = true },
     crps = {

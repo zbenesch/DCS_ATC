@@ -1,9 +1,9 @@
 ATC.runways["Kobuleti"] = { hdg=70, reciprocal=250, elevation=59, ILSfreq=111.50, patternAlt=1559,
     frequencies = {
-        ground   = { mhz=122.000, hz=122000000 },
-        tower    = { mhz=119.000, hz=119000000 },
-        approach = { mhz=123.700, hz=123700000 },
-        departure= { mhz=124.200, hz=124200000 }
+        ground   = { mhz=120.000, hz=120000000 },
+        tower    = { mhz=120.050, hz=120050000 },
+        approach = { mhz=120.100, hz=120100000 },
+        departure= { mhz=120.150, hz=120150000 }
     },
     controllers = { ground=true, tower=true, approach=true, departure=true },
     

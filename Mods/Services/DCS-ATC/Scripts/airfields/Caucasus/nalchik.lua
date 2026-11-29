@@ -2,9 +2,9 @@ ATC.runways["Nalchik"] = {
     hdg = 60, reciprocal = 240, elevation = 1443,
     patternAlt = 2943,  -- elevation 1443 + 1500
     frequencies = {
-        ground   = { mhz = 121.700, hz = 121700000 },
-        tower    = { mhz = 118.100, hz = 118100000 },
-        approach = { mhz = 123.700, hz = 123700000 },
+        ground   = { mhz = 121.650, hz = 121650000 },
+        tower    = { mhz = 121.700, hz = 121700000 },
+        approach = { mhz = 121.750, hz = 121750000 },
         departure= { mhz = 0,       hz = 0          }
     },
     controllers = { ground = true, tower = true, approach = true, departure = true },

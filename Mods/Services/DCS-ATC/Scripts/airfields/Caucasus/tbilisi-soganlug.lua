@@ -1,9 +1,9 @@
 ATC.runways["Soganlug"] = { hdg=130, reciprocal=310, elevation=1523, ILSfreq=0, patternAlt=3023,
     frequencies = {
-        ground   = { mhz=122.000, hz=122000000 },
-        tower    = { mhz=120.200, hz=120200000 },
-        approach = { mhz=123.700, hz=123700000 },
-        departure= { mhz=124.200, hz=124200000 }
+        ground   = { mhz=122.800, hz=122800000 },
+        tower    = { mhz=122.850, hz=122850000 },
+        approach = { mhz=122.900, hz=122900000 },
+        departure= { mhz=122.950, hz=122950000 }
     },
     controllers = { ground=false, tower=false, approach=false, departure=false },
     crps = {

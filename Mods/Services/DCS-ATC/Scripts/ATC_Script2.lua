@@ -656,7 +656,6 @@ function ATC.onInboundRequest(arg)
             local rwyPos = abPos
             local trueHdg = hdgTo(uPos, rwyPos)
             local magHdg  = ATC.roundHdg(ATC.toMag(trueHdg))
-            local legDistNm = ATC.mToNM(ATC.distVec3H(uPos, rwyPos))
             local turnDir
             local vel = unit:getVelocity()
             if vel then
@@ -672,9 +671,8 @@ function ATC.onInboundRequest(arg)
                 turnDir = "Fly"
             end
             firstVectorLine = string.format(
-                "\n%s final heading %s for %d miles, %s %d ft. Contact tower.",
+                "\n%s final heading %s, %s %d ft. Contact tower.",
                 turnDir, ATC.fmtHdg(magHdg),
-                math.max(1, math.floor(legDistNm + 0.4)),
                 (slotAlt > (ATC.getAltFt(unit) or 0)) and "climb to" or "descend to",
                 slotAlt)
             firstVectorVoice = firstVectorLine
@@ -684,7 +682,6 @@ function ATC.onInboundRequest(arg)
             -- Vector to current CRP
             local trueHdg = hdgTo(uPos, currCRP.pos)
             local magHdg  = ATC.roundHdg(ATC.toMag(trueHdg))
-            local legDistNm = ATC.mToNM(ATC.distVec3H(uPos, currCRP.pos))
             local turnDir
             local vel = unit:getVelocity()
             if vel then
@@ -700,9 +697,8 @@ function ATC.onInboundRequest(arg)
                 turnDir = "Fly"
             end
             firstVectorLine = string.format(
-                "\n%s heading %s for %d miles, %s %d ft.",
+                "\n%s heading %s, %s %d ft.",
                 turnDir, ATC.fmtHdg(magHdg),
-                math.max(1, math.floor(legDistNm + 0.4)),
                 (slotAlt > (ATC.getAltFt(unit) or 0)) and "climb to" or "descend to",
                 slotAlt)
             firstVectorVoice = firstVectorLine
